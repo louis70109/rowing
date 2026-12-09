@@ -1,0 +1,9 @@
+{
+  "name": "dragon-boat-rush",
+  "private": true,
+  "type": "module",
+  "description": "Dragon boat racing game. Static site, no dependencies.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

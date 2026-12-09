@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06121d">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="用手機陀螺儀划龍舟的 3D 競速遊戲。船一偏就可能撞船，撞船會變成水上格鬥。">
+  <title>龍舟競速 Dragon Boat Rush</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%89%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <div id="ui">
+    <!-- Menu -->
+    <main id="menu" class="screen center">
+      <div class="card menu-card">
+        <header class="brand">
+          <p class="eyebrow">DRAGON BOAT RUSH</p>
+          <h1>龍舟競速</h1>
+          <p class="lede">前後揮動手機划槳。兩側力道不平均，船就會偏；撞到別的船，就是一場水上格鬥。</p>
+          <button id="start" class="btn primary big" type="button">開始比賽</button>
+          <div class="row">
+            <button id="openRecords" class="btn" type="button">成績榜</button>
+            <button id="mute" class="btn" type="button" aria-pressed="false">音效：開</button>
+          </div>
+          <p id="motionNote" class="note" role="status"></p>
+        </header>
+
+        <div class="settings">
+          <fieldset class="group">
+            <legend>賽道</legend>
+            <div class="seg">
+              <input type="radio" name="distance" id="d100" value="100"><label for="d100">100 公尺</label>
+              <input type="radio" name="distance" id="d200" value="200"><label for="d200">200 公尺</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>你的槳位</legend>
+            <div class="seg">
+              <input type="radio" name="side" id="sideL" value="L"><label for="sideL">左槳</label>
+              <input type="radio" name="side" id="sideR" value="R"><label for="sideR">右槳</label>
+            </div>
+            <ul class="crew" aria-label="本船船員">
+              <li id="seatL"><span class="seat-name">左槳</span><span class="seat-who"></span></li>
+              <li id="seatR"><span class="seat-name">右槳</span><span class="seat-who"></span></li>
+            </ul>
+            <p class="hint">一艘船要兩人划。只有你一人時，NPC 隊友會補上另一側。</p>
+          </fieldset>
+
+          <div class="group">
+            <label for="paddle" class="row-between"><span>槳長</span><output id="paddleOut" for="paddle">110 公分</output></label>
+            <input type="range" id="paddle" min="80" max="140" step="5">
+            <div class="stat"><span>力量</span><div class="bar"><i id="barPower"></i></div></div>
+            <div class="stat"><span>速度</span><div class="bar"><i id="barSpeed"></i></div></div>
+            <p class="hint">槳越長，划槳與格鬥的力量越大，但出槳越慢。</p>
+          </div>
+
+          <div class="group">
+            <label for="nick">暱稱</label>
+            <input type="text" id="nick" maxlength="12" autocomplete="off" placeholder="玩家">
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Race HUD -->
+    <div id="hud" class="screen" hidden>
+      <div class="hud-top">
+        <div class="panel readout"><span class="label">名次</span><b id="hudRank">1/4</b></div>
+        <div class="gauge" role="img" aria-label="時速表">
+          <svg viewBox="0 0 200 136" aria-hidden="true">
+            <defs>
+              <linearGradient id="gGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#4cc9f0"/><stop offset="0.55" stop-color="#ffc94a"/><stop offset="1" stop-color="#ff4d5e"/>
+              </linearGradient>
+            </defs>
+            <path class="g-track" pathLength="100" d="M37.65 122 A72 72 0 1 1 162.35 122"/>
+            <path id="gaugeArc" class="g-arc" pathLength="100" d="M37.65 122 A72 72 0 1 1 162.35 122"/>
+            <g id="gaugeTicks"></g>
+            <g id="needle"><path d="M97 86 L100 28 L103 86 Z" class="g-needle"/></g>
+            <circle cx="100" cy="86" r="6" class="g-hub"/>
+            <text id="gaugeNum" x="100" y="117" class="g-num">0</text>
+            <text x="100" y="131" class="g-unit">km/h</text>
+          </svg>
+        </div>
+        <div class="hud-right">
+          <div class="panel readout"><span class="label">時間</span><b id="hudTime">0.00</b></div>
+          <button id="pauseBtn" class="icon-btn" type="button" aria-label="暫停">❚❚</button>
+        </div>
+      </div>
+
+      <div class="track" aria-hidden="true">
+        <div id="trackLine" class="track-line"></div>
+        <span id="trackText" class="track-text">0 / 100 m</span>
+      </div>
+
+      <p id="hudStatus" class="status" role="status"></p>
+
+      <div class="hud-bottom">
+        <div class="panel seats" aria-hidden="true">
+          <div class="seat" id="hudSeatL"><i></i><span>左</span></div>
+          <div class="seat" id="hudSeatR"><i></i><span>右</span></div>
+        </div>
+        <div class="panel balance" aria-hidden="true">
+          <div class="balance-bar"><i id="balanceDot"></i></div>
+          <span id="balanceText">船頭穩定</span>
+        </div>
+        <button id="strokePad" class="pad" type="button" aria-label="划槳">划</button>
+      </div>
+    </div>
+
+    <!-- Fight HUD -->
+    <div id="fightHud" class="screen" hidden>
+      <div class="fh-top">
+        <div id="fhLeft" class="team"></div>
+        <div class="fh-timer panel"><b id="fhTime">30</b></div>
+        <div id="fhRight" class="team right"></div>
+      </div>
+      <div class="fh-bottom">
+        <button id="blockBtn" class="pad small" type="button">防禦</button>
+        <p class="fh-hint">揮動手機攻擊 · 按住「防禦」減傷</p>
+        <button id="attackBtn" class="pad" type="button">攻擊</button>
+      </div>
+    </div>
+
+    <div id="banner" class="banner" role="status" aria-live="assertive" hidden>
+      <div id="bannerMain" class="banner-main"></div>
+      <div id="bannerSub" class="banner-sub"></div>
+    </div>
+    <div id="floaters" aria-hidden="true"></div>
+
+    <!-- Results -->
+    <section id="results" class="screen center" hidden aria-labelledby="resTitle">
+      <div class="card result-card">
+        <p class="eyebrow" id="resEyebrow">RESULT</p>
+        <h2 id="resTitle"></h2>
+        <p id="resSub" class="lede"></p>
+        <table class="table">
+          <thead><tr><th scope="col">名次</th><th scope="col">船隊</th><th scope="col">成績</th></tr></thead>
+          <tbody id="resRows"></tbody>
+        </table>
+        <ul id="resStats" class="chips"></ul>
+        <p id="resSave" class="note" role="status"></p>
+        <div class="row">
+          <button id="again" class="btn primary" type="button">再賽一次</button>
+          <button id="toMenu" class="btn" type="button">回選單</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Records -->
+    <section id="records" class="screen center overlay" hidden role="dialog" aria-modal="true" aria-labelledby="recTitle">
+      <div class="card">
+        <h2 id="recTitle">成績榜</h2>
+        <p class="hint">成績只存在這支手機的瀏覽器裡。</p>
+        <div class="seg" id="recTabs">
+          <input type="radio" name="recDist" id="r100" value="100"><label for="r100">100 公尺</label>
+          <input type="radio" name="recDist" id="r200" value="200"><label for="r200">200 公尺</label>
+        </div>
+        <ol id="recList" class="records"></ol>
+        <button id="recClose" class="btn primary" type="button">關閉</button>
+      </div>
+    </section>
+
+    <!-- Pause -->
+    <section id="pause" class="screen center overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <div class="card narrow">
+        <h2 id="pauseTitle">已暫停</h2>
+        <div class="row">
+          <button id="resume" class="btn primary" type="button">繼續</button>
+          <button id="quit" class="btn" type="button">離開比賽</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="alerts" class="alerts" role="alert"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
