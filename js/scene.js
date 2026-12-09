@@ -101,6 +101,7 @@ function skyTexture() {
 
 function disposeTree(obj) {
   obj.traverse((o) => {
+    if (o.isInstancedMesh) o.dispose(); // frees the per-instance buffers
     if (o.geometry) o.geometry.dispose();
     if (o.material) {
       if (o.material.map) o.material.map.dispose();
