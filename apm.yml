@@ -1,0 +1,24 @@
+name: rowing
+version: 1.0.0
+description: APM project for rowing
+# Which agent platforms to deploy to.
+# Resolution order: --target flag > this field > 'apm config set target'
+# > auto-detect from filesystem.
+# Accepted values: agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, windsurf
+targets:
+  - agent-skills
+  - claude
+dependencies:
+  apm:
+    - louis70109/skills/skills/ste-zh#1fdd012b97560fba5a1eefa4455108f7af309166
+    - louis70109/skills/skills/skill-router#1fdd012b97560fba5a1eefa4455108f7af309166
+    - louis70109/skills/skills/repo-memory#1fdd012b97560fba5a1eefa4455108f7af309166
+    - louis70109/skills/skills/minimal-dev#1fdd012b97560fba5a1eefa4455108f7af309166
+    - louis70109/skills/skills/cve-check#1fdd012b97560fba5a1eefa4455108f7af309166
+    - louis70109/skills/skills/ux-error-messages#1fdd012b97560fba5a1eefa4455108f7af309166
+    - louis70109/skills/skills/frontend-dev#1fdd012b97560fba5a1eefa4455108f7af309166
+    - louis70109/skills/skills/review-code#1fdd012b97560fba5a1eefa4455108f7af309166
+    - louis70109/skills/skills/security-checklist#1fdd012b97560fba5a1eefa4455108f7af309166
+  mcp: []
+includes: auto
+scripts: {}

@@ -1,0 +1,581 @@
+lockfile_version: '4'
+apm_version: 0.39.4
+manifest_targets:
+- agent-skills
+- claude
+dependencies:
+- repo_url: louis70109/skills
+  name: cve-check
+  host: github.com
+  resolved_commit: 1fdd012b97560fba5a1eefa4455108f7af309166
+  resolved_ref: 1fdd012b97560fba5a1eefa4455108f7af309166
+  version: unknown
+  virtual_path: skills/cve-check
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/cve-check
+  - .agents/skills/cve-check/SKILL.md
+  - .agents/skills/cve-check/scripts/osv-check.sh
+  - .claude/skills/cve-check
+  - .claude/skills/cve-check/SKILL.md
+  - .claude/skills/cve-check/scripts/osv-check.sh
+  deployed_file_hashes:
+    .agents/skills/cve-check/SKILL.md: sha256:b279e6a403ee3e709e793bc8ce93260a1ac2aef1098bfb287cf052836e6fcaff
+    .agents/skills/cve-check/scripts/osv-check.sh: sha256:e68a87b5f5dc3b75823a9cd22f822c9526db2f851a66a971c58b30aff7dab1bf
+    .claude/skills/cve-check/SKILL.md: sha256:b279e6a403ee3e709e793bc8ce93260a1ac2aef1098bfb287cf052836e6fcaff
+    .claude/skills/cve-check/scripts/osv-check.sh: sha256:e68a87b5f5dc3b75823a9cd22f822c9526db2f851a66a971c58b30aff7dab1bf
+  content_hash: sha256:efae118dee4211f26c35736a7e23b994e7608e4d1fd6433188becd24dbcefeb0
+- repo_url: louis70109/skills
+  name: frontend-dev
+  host: github.com
+  resolved_commit: 1fdd012b97560fba5a1eefa4455108f7af309166
+  resolved_ref: 1fdd012b97560fba5a1eefa4455108f7af309166
+  version: unknown
+  virtual_path: skills/frontend-dev
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/frontend-dev
+  - .agents/skills/frontend-dev/SKILL.md
+  - .claude/skills/frontend-dev
+  - .claude/skills/frontend-dev/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/frontend-dev/SKILL.md: sha256:eb84e3fbd889782d0204673bbbf38e1879c5e9f8632b9d19fe6b0396436e4333
+    .claude/skills/frontend-dev/SKILL.md: sha256:eb84e3fbd889782d0204673bbbf38e1879c5e9f8632b9d19fe6b0396436e4333
+  content_hash: sha256:e2c934895d926f91b889f1f2fad29ac81687a2442a63c3b97fe9733a94085e55
+- repo_url: louis70109/skills
+  name: minimal-dev
+  host: github.com
+  resolved_commit: 1fdd012b97560fba5a1eefa4455108f7af309166
+  resolved_ref: 1fdd012b97560fba5a1eefa4455108f7af309166
+  version: unknown
+  virtual_path: skills/minimal-dev
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/minimal-dev
+  - .agents/skills/minimal-dev/SKILL.md
+  - .claude/skills/minimal-dev
+  - .claude/skills/minimal-dev/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/minimal-dev/SKILL.md: sha256:9f4f028471cccf158eb88e15399b44f135fc0a921d7be7892559f2b88c5816c4
+    .claude/skills/minimal-dev/SKILL.md: sha256:9f4f028471cccf158eb88e15399b44f135fc0a921d7be7892559f2b88c5816c4
+  content_hash: sha256:582c677c8ad359e9a9536798e7086d1afe369616cb638f9dfa61deb1d4d48745
+- repo_url: louis70109/skills
+  name: repo-memory
+  host: github.com
+  resolved_commit: 1fdd012b97560fba5a1eefa4455108f7af309166
+  resolved_ref: 1fdd012b97560fba5a1eefa4455108f7af309166
+  version: unknown
+  virtual_path: skills/repo-memory
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/repo-memory
+  - .agents/skills/repo-memory/SKILL.md
+  - .claude/skills/repo-memory
+  - .claude/skills/repo-memory/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/repo-memory/SKILL.md: sha256:7c7d61931f1c38069c0dae5584c4e0e95a7725df4655ef23e967be6ecbba4076
+    .claude/skills/repo-memory/SKILL.md: sha256:7c7d61931f1c38069c0dae5584c4e0e95a7725df4655ef23e967be6ecbba4076
+  content_hash: sha256:004a6c00a9029235a6680fcf8b0380d0396cdb2930e899a39bf9fd747ad93221
+- repo_url: louis70109/skills
+  name: review-code
+  host: github.com
+  resolved_commit: 1fdd012b97560fba5a1eefa4455108f7af309166
+  resolved_ref: 1fdd012b97560fba5a1eefa4455108f7af309166
+  version: unknown
+  virtual_path: skills/review-code
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/review-code
+  - .agents/skills/review-code/SKILL.md
+  - .claude/skills/review-code
+  - .claude/skills/review-code/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/review-code/SKILL.md: sha256:370b7688d9e738de0da6c0eed05038120ee8d4dceb5b5fbfcc1bf7061ace4823
+    .claude/skills/review-code/SKILL.md: sha256:370b7688d9e738de0da6c0eed05038120ee8d4dceb5b5fbfcc1bf7061ace4823
+  content_hash: sha256:da94be1e826177492aa0255aa223a428931c127a74cd546ea180eae11893b54d
+- repo_url: louis70109/skills
+  name: security-checklist
+  host: github.com
+  resolved_commit: 1fdd012b97560fba5a1eefa4455108f7af309166
+  resolved_ref: 1fdd012b97560fba5a1eefa4455108f7af309166
+  version: unknown
+  virtual_path: skills/security-checklist
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/security-checklist
+  - .agents/skills/security-checklist/SKILL.md
+  - .claude/skills/security-checklist
+  - .claude/skills/security-checklist/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/security-checklist/SKILL.md: sha256:df4c4c9ec1416e48b5b2c8210dbe57b82c793137b4c4c598f9d3b17dd62d3acc
+    .claude/skills/security-checklist/SKILL.md: sha256:df4c4c9ec1416e48b5b2c8210dbe57b82c793137b4c4c598f9d3b17dd62d3acc
+  content_hash: sha256:e9dac446475020021dc922a0ba36d409978e12d55435decf83e060b65750969c
+- repo_url: louis70109/skills
+  name: skill-router
+  host: github.com
+  resolved_commit: 1fdd012b97560fba5a1eefa4455108f7af309166
+  resolved_ref: 1fdd012b97560fba5a1eefa4455108f7af309166
+  version: unknown
+  virtual_path: skills/skill-router
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/skill-router
+  - .agents/skills/skill-router/SKILL.md
+  - .claude/skills/skill-router
+  - .claude/skills/skill-router/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/skill-router/SKILL.md: sha256:d2e2bf3578eb8e40c390112787e09053f349fbe94c33dceeb535b6f2d370ae08
+    .claude/skills/skill-router/SKILL.md: sha256:d2e2bf3578eb8e40c390112787e09053f349fbe94c33dceeb535b6f2d370ae08
+  content_hash: sha256:399f92ec304d17f32f39e60cfdebfef2219ae7874589b327daea14ec76fa1716
+- repo_url: louis70109/skills
+  name: ste-zh
+  host: github.com
+  resolved_commit: 1fdd012b97560fba5a1eefa4455108f7af309166
+  resolved_ref: 1fdd012b97560fba5a1eefa4455108f7af309166
+  version: unknown
+  virtual_path: skills/ste-zh
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/ste-zh
+  - .agents/skills/ste-zh/LICENSE
+  - .agents/skills/ste-zh/SKILL.md
+  - .agents/skills/ste-zh/examples/before-after.md
+  - .agents/skills/ste-zh/references/writing-rules.md
+  - .claude/skills/ste-zh
+  - .claude/skills/ste-zh/LICENSE
+  - .claude/skills/ste-zh/SKILL.md
+  - .claude/skills/ste-zh/examples/before-after.md
+  - .claude/skills/ste-zh/references/writing-rules.md
+  deployed_file_hashes:
+    .agents/skills/ste-zh/LICENSE: sha256:d3c674e8592076c9021a59b55177adbcba6fd7e1710082becb922522b22ec672
+    .agents/skills/ste-zh/SKILL.md: sha256:905beeebc6bae891e10d68aaf81a7596f5b04a08417750b18283274e70f51d21
+    .agents/skills/ste-zh/examples/before-after.md: sha256:5e688e81c6c3d8c68090c3894a1539b5ee4272a6e4b1c132b4964f8d8da6da73
+    .agents/skills/ste-zh/references/writing-rules.md: sha256:89cf1f5558f12bb76c15d84f5726cd3d13e8727d1e8c5c05bf983d64ad53e4a8
+    .claude/skills/ste-zh/LICENSE: sha256:d3c674e8592076c9021a59b55177adbcba6fd7e1710082becb922522b22ec672
+    .claude/skills/ste-zh/SKILL.md: sha256:905beeebc6bae891e10d68aaf81a7596f5b04a08417750b18283274e70f51d21
+    .claude/skills/ste-zh/examples/before-after.md: sha256:5e688e81c6c3d8c68090c3894a1539b5ee4272a6e4b1c132b4964f8d8da6da73
+    .claude/skills/ste-zh/references/writing-rules.md: sha256:89cf1f5558f12bb76c15d84f5726cd3d13e8727d1e8c5c05bf983d64ad53e4a8
+  content_hash: sha256:1ec4cf8eb50cf7e6f1c367942817f752f6c97b5aa3f29848c2a5d60e804675dd
+- repo_url: louis70109/skills
+  name: ux-error-messages
+  host: github.com
+  resolved_commit: 1fdd012b97560fba5a1eefa4455108f7af309166
+  resolved_ref: 1fdd012b97560fba5a1eefa4455108f7af309166
+  version: unknown
+  virtual_path: skills/ux-error-messages
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/ux-error-messages
+  - .agents/skills/ux-error-messages/SKILL.md
+  - .claude/skills/ux-error-messages
+  - .claude/skills/ux-error-messages/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/ux-error-messages/SKILL.md: sha256:0b97c67314ef8ab5d2d4f7044af6b6ee517fc63b0cb3bd95ab7109120efeb34d
+    .claude/skills/ux-error-messages/SKILL.md: sha256:0b97c67314ef8ab5d2d4f7044af6b6ee517fc63b0cb3bd95ab7109120efeb34d
+  content_hash: sha256:deec16d9ab81d28f06fae86ac184541add95c0b892e5920b70c06d21191b4b2d
+deployments:
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/cve-check
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/cve-check
+  active_owner: louis70109/skills/skills/cve-check
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/cve-check/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/cve-check
+  active_owner: louis70109/skills/skills/cve-check
+  content_hash: sha256:b279e6a403ee3e709e793bc8ce93260a1ac2aef1098bfb287cf052836e6fcaff
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/cve-check/scripts/osv-check.sh
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/cve-check
+  active_owner: louis70109/skills/skills/cve-check
+  content_hash: sha256:e68a87b5f5dc3b75823a9cd22f822c9526db2f851a66a971c58b30aff7dab1bf
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/frontend-dev
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/frontend-dev
+  active_owner: louis70109/skills/skills/frontend-dev
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/frontend-dev/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/frontend-dev
+  active_owner: louis70109/skills/skills/frontend-dev
+  content_hash: sha256:eb84e3fbd889782d0204673bbbf38e1879c5e9f8632b9d19fe6b0396436e4333
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/minimal-dev
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/minimal-dev
+  active_owner: louis70109/skills/skills/minimal-dev
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/minimal-dev/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/minimal-dev
+  active_owner: louis70109/skills/skills/minimal-dev
+  content_hash: sha256:9f4f028471cccf158eb88e15399b44f135fc0a921d7be7892559f2b88c5816c4
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/repo-memory
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/repo-memory
+  active_owner: louis70109/skills/skills/repo-memory
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/repo-memory/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/repo-memory
+  active_owner: louis70109/skills/skills/repo-memory
+  content_hash: sha256:7c7d61931f1c38069c0dae5584c4e0e95a7725df4655ef23e967be6ecbba4076
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/review-code
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/review-code
+  active_owner: louis70109/skills/skills/review-code
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/review-code/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/review-code
+  active_owner: louis70109/skills/skills/review-code
+  content_hash: sha256:370b7688d9e738de0da6c0eed05038120ee8d4dceb5b5fbfcc1bf7061ace4823
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/security-checklist
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/security-checklist
+  active_owner: louis70109/skills/skills/security-checklist
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/security-checklist/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/security-checklist
+  active_owner: louis70109/skills/skills/security-checklist
+  content_hash: sha256:df4c4c9ec1416e48b5b2c8210dbe57b82c793137b4c4c598f9d3b17dd62d3acc
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/skill-router
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/skill-router
+  active_owner: louis70109/skills/skills/skill-router
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/skill-router/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/skill-router
+  active_owner: louis70109/skills/skills/skill-router
+  content_hash: sha256:d2e2bf3578eb8e40c390112787e09053f349fbe94c33dceeb535b6f2d370ae08
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/ste-zh
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ste-zh
+  active_owner: louis70109/skills/skills/ste-zh
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/ste-zh/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ste-zh
+  active_owner: louis70109/skills/skills/ste-zh
+  content_hash: sha256:d3c674e8592076c9021a59b55177adbcba6fd7e1710082becb922522b22ec672
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/ste-zh/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ste-zh
+  active_owner: louis70109/skills/skills/ste-zh
+  content_hash: sha256:905beeebc6bae891e10d68aaf81a7596f5b04a08417750b18283274e70f51d21
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/ste-zh/examples/before-after.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ste-zh
+  active_owner: louis70109/skills/skills/ste-zh
+  content_hash: sha256:5e688e81c6c3d8c68090c3894a1539b5ee4272a6e4b1c132b4964f8d8da6da73
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/ste-zh/references/writing-rules.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ste-zh
+  active_owner: louis70109/skills/skills/ste-zh
+  content_hash: sha256:89cf1f5558f12bb76c15d84f5726cd3d13e8727d1e8c5c05bf983d64ad53e4a8
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/ux-error-messages
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ux-error-messages
+  active_owner: louis70109/skills/skills/ux-error-messages
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/ux-error-messages/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ux-error-messages
+  active_owner: louis70109/skills/skills/ux-error-messages
+  content_hash: sha256:0b97c67314ef8ab5d2d4f7044af6b6ee517fc63b0cb3bd95ab7109120efeb34d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cve-check
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/cve-check
+  active_owner: louis70109/skills/skills/cve-check
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cve-check/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/cve-check
+  active_owner: louis70109/skills/skills/cve-check
+  content_hash: sha256:b279e6a403ee3e709e793bc8ce93260a1ac2aef1098bfb287cf052836e6fcaff
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cve-check/scripts/osv-check.sh
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/cve-check
+  active_owner: louis70109/skills/skills/cve-check
+  content_hash: sha256:e68a87b5f5dc3b75823a9cd22f822c9526db2f851a66a971c58b30aff7dab1bf
+- kind: project-relative
+  target: claude
+  value: .claude/skills/frontend-dev
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/frontend-dev
+  active_owner: louis70109/skills/skills/frontend-dev
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/frontend-dev/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/frontend-dev
+  active_owner: louis70109/skills/skills/frontend-dev
+  content_hash: sha256:eb84e3fbd889782d0204673bbbf38e1879c5e9f8632b9d19fe6b0396436e4333
+- kind: project-relative
+  target: claude
+  value: .claude/skills/minimal-dev
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/minimal-dev
+  active_owner: louis70109/skills/skills/minimal-dev
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/minimal-dev/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/minimal-dev
+  active_owner: louis70109/skills/skills/minimal-dev
+  content_hash: sha256:9f4f028471cccf158eb88e15399b44f135fc0a921d7be7892559f2b88c5816c4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/repo-memory
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/repo-memory
+  active_owner: louis70109/skills/skills/repo-memory
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/repo-memory/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/repo-memory
+  active_owner: louis70109/skills/skills/repo-memory
+  content_hash: sha256:7c7d61931f1c38069c0dae5584c4e0e95a7725df4655ef23e967be6ecbba4076
+- kind: project-relative
+  target: claude
+  value: .claude/skills/review-code
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/review-code
+  active_owner: louis70109/skills/skills/review-code
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/review-code/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/review-code
+  active_owner: louis70109/skills/skills/review-code
+  content_hash: sha256:370b7688d9e738de0da6c0eed05038120ee8d4dceb5b5fbfcc1bf7061ace4823
+- kind: project-relative
+  target: claude
+  value: .claude/skills/security-checklist
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/security-checklist
+  active_owner: louis70109/skills/skills/security-checklist
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/security-checklist/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/security-checklist
+  active_owner: louis70109/skills/skills/security-checklist
+  content_hash: sha256:df4c4c9ec1416e48b5b2c8210dbe57b82c793137b4c4c598f9d3b17dd62d3acc
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-router
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/skill-router
+  active_owner: louis70109/skills/skills/skill-router
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-router/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/skill-router
+  active_owner: louis70109/skills/skills/skill-router
+  content_hash: sha256:d2e2bf3578eb8e40c390112787e09053f349fbe94c33dceeb535b6f2d370ae08
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ste-zh
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ste-zh
+  active_owner: louis70109/skills/skills/ste-zh
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ste-zh/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ste-zh
+  active_owner: louis70109/skills/skills/ste-zh
+  content_hash: sha256:d3c674e8592076c9021a59b55177adbcba6fd7e1710082becb922522b22ec672
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ste-zh/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ste-zh
+  active_owner: louis70109/skills/skills/ste-zh
+  content_hash: sha256:905beeebc6bae891e10d68aaf81a7596f5b04a08417750b18283274e70f51d21
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ste-zh/examples/before-after.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ste-zh
+  active_owner: louis70109/skills/skills/ste-zh
+  content_hash: sha256:5e688e81c6c3d8c68090c3894a1539b5ee4272a6e4b1c132b4964f8d8da6da73
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ste-zh/references/writing-rules.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ste-zh
+  active_owner: louis70109/skills/skills/ste-zh
+  content_hash: sha256:89cf1f5558f12bb76c15d84f5726cd3d13e8727d1e8c5c05bf983d64ad53e4a8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ux-error-messages
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ux-error-messages
+  active_owner: louis70109/skills/skills/ux-error-messages
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ux-error-messages/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - louis70109/skills/skills/ux-error-messages
+  active_owner: louis70109/skills/skills/ux-error-messages
+  content_hash: sha256:0b97c67314ef8ab5d2d4f7044af6b6ee517fc63b0cb3bd95ab7109120efeb34d
