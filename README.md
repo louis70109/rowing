@@ -100,7 +100,7 @@ npm test
 2. **Source** 選 **GitHub Actions**。
 3. 推送到預設分支時，`.github/workflows/pages.yml` 會先跑測試，再只發布 `index.html`、`css/`、`js/`、`vendor/`。也可以在 Actions 頁面手動執行。
 4. 約一分鐘後，網址是 `https://<帳號>.github.io/<repo 名稱>/`。帳號若設了自訂網域，會轉到 `<自訂網域>/<repo 名稱>/`。
-5. 在同一頁勾選 **Enforce HTTPS**。手機感應器需要 https。
+5. 手機感應器需要 https，請用 `https://` 開啟。帳號若設了自訂網域，`<帳號>.github.io/<repo 名稱>` 會轉到 `http://`。要讓它轉到 https，到設定該自訂網域的 repo（不是這個 repo）的 **Settings → Pages**，勾選 **Enforce HTTPS**。
 
 專案所有路徑都是相對路徑，放在子路徑下也能運作。
 
