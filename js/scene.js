@@ -5,6 +5,7 @@ import { COURSE } from './rules.js';
 export const MAX_DISTANCE = 200;
 const HORIZON = 0xcfe6f2;
 const BOW = 3; // the bow is 3 m ahead of the boat position. The lines are drawn at the bow.
+const BOARD_X = 13.8; // distance boards stand on the sand strip, outside the boats (x up to 12.45).
 
 /** Wave height. The water shader uses the same formula, so floating things match it. */
 export function waveAt(x, z, t) {
@@ -232,9 +233,9 @@ function buildCourse(distance) {
   for (let d = 25; d < distance; d += 25) {
     for (const s of [-1, 1]) {
       const board = banner(`${d} m`, 2.2, 0.8, { w: 256, h: 96, font: 'bold 52px', bg: '#0b3c5d', fg: '#ffffff' });
-      board.position.set(s * 12.5, 2.3, -(d + BOW));
+      board.position.set(s * BOARD_X, 2.3, -(d + BOW));
       const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 5), new THREE.MeshStandardMaterial({ color: 0xf4f1de }));
-      post.position.set(s * 12.5, 1.2, -(d + BOW));
+      post.position.set(s * BOARD_X, 1.2, -(d + BOW));
       g.add(board, post);
     }
   }

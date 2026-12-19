@@ -8,6 +8,8 @@
 - Tuning numbers are at the top of `js/rules.js` (`PHYS`, `FIGHT`, `RIVAL_SKILLS`). Swing sensitivity is in `StrokeDetector` in `js/input.js`. Evidence: README.md.
 - iOS needs `DeviceMotionEvent.requestPermission()` in the tap handler. Ask only on touch devices (`coarse`). Evidence: js/input.js, js/main.js.
 - Records use the localStorage key `rowing.v1`. Evidence: js/main.js.
+- Water ends at x=12.6. The sand strip is x=12.6 to 14.2. The wall is x=11.5, and a boat reaches x=12.45. Put new scenery outside x=12.7. Evidence: js/scene.js, js/rules.js.
+- The HUD track sits under the gauge. Its top follows `--gauge-w` (the gauge viewBox is 200 x 136). Change the gauge size only through that variable. Evidence: css/style.css.
 - Pages serves the default branch `claude/adoring-maxwell-r70mp0` at `/ (root)`. Evidence: README.md.
 ## Decisions
 - "Two people per boat" means two seats (the player and an NPC partner). It does not mean online play. Why: scope of the first version. Evidence: README.md, 2f69225.
@@ -17,6 +19,7 @@
 - Desktop Chromium returns `prompt` from `requestPermission`. An ask on a non-touch device showed a false "denied" alert. Evidence: js/main.js.
 - `node --test tests/` fails on Node 22. Use `node --test`. Evidence: package.json.
 - Rebuilding the course leaked `InstancedMesh` buffers. `disposeTree` must call `dispose()` on them. Evidence: e6eecd9.
+- The chase camera went outside the wall when the boat turned away from the bank. It passed through the distance boards. The camera x is now clamped, and the boards stand at x=13.8. Evidence: js/race.js, js/scene.js.
 ## Gaps
 - No test on a real phone or on iOS Safari (sensor permission, swing feel, speed). Evidence: README.md.
 - Speed, NPC strength, and damage are tuned by simulation, not by people. Evidence: js/rules.js.

@@ -296,8 +296,9 @@ export class Race {
     const back = wide ? 8.4 : 6.2;
     const px = st.x;
     const pz = -st.d;
+    const camLimit = COURSE.halfWidth + 0.1;
     return {
-      pos: new THREE.Vector3(px - fx * back, wide ? 4.0 : 3.1, pz - fz * back),
+      pos: new THREE.Vector3(clamp(px - fx * back, -camLimit, camLimit), wide ? 4.0 : 3.1, pz - fz * back),
       look: new THREE.Vector3(px + fx * 10, 0.9, pz + fz * 10),
       opts: { rate: 6, fov: Math.min(8, st.v * 1.1) },
     };

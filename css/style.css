@@ -11,6 +11,7 @@
   --blue: #4cc9f0;
   --radius: 18px;
   --pad: max(12px, env(safe-area-inset-left));
+  --gauge-w: clamp(150px, 24vw, 210px);
   --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -178,7 +179,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
   cursor: pointer;
 }
 
-.gauge { width: clamp(150px, 24vw, 210px); filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
+.gauge { width: var(--gauge-w); filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .gauge svg { display: block; width: 100%; height: auto; }
 .g-track, .g-arc { fill: none; stroke-width: 10; }
 .g-track { stroke: rgba(6, 20, 34, 0.7); }
@@ -193,7 +194,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .track {
   position: absolute;
   left: 50%;
-  top: calc(max(10px, env(safe-area-inset-top)) + clamp(96px, 16vw, 138px));
+  top: calc(max(10px, env(safe-area-inset-top)) + var(--gauge-w) * 0.68 + 6px);
   width: min(520px, calc(100% - 2 * var(--pad) - 24px));
   height: 22px;
   transform: translateX(-50%);
@@ -343,8 +344,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
   h1 { font-size: 40px; margin-bottom: 4px; }
   .lede { margin-bottom: 10px; font-size: 14px; }
   .group { margin-bottom: 12px; }
-  .gauge { width: clamp(120px, 20vw, 160px); }
-  .track { top: calc(max(10px, env(safe-area-inset-top)) + 84px); }
+  :root { --gauge-w: clamp(116px, 18vw, 150px); }
   .pad { width: 84px; height: 84px; }
   .seats { padding: 6px 10px; }
   .seat i { height: 40px; }
