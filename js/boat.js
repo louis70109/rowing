@@ -13,7 +13,6 @@ export const BOAT_STYLES = [
 const SEAT_X = 0.42;
 const SEAT_Z = 0.3;
 const SKIN = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.8 });
-const BAND = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 });
 const WOOD = new THREE.MeshStandardMaterial({ color: 0xc89b5c, roughness: 0.7, flatShading: true });
 const DARK = new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: 0.6 });
 const WHITE = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
@@ -46,8 +45,149 @@ function mesh(geo, mat, x = 0, y = 0, z = 0) {
   return m;
 }
 
-function createRower(side, uniformMat) {
+// ---------------------------------------------------------------- rowers
+
+const UP = new THREE.Vector3(0, 1, 0);
+const _q = new THREE.Quaternion();
+const _e = new THREE.Euler();
+const _one = new THREE.Vector3(1, 1, 1);
+
+/** A matrix from a position, a rotation (x, y, z in radians) and a scale. */
+function xf(p, r = [0, 0, 0], s = [1, 1, 1]) {
+  return new THREE.Matrix4().compose(new THREE.Vector3(...p), _q.setFromEuler(_e.set(...r)), _one.clone().set(...s));
+}
+
+/** Join many parts into one geometry. A rower has many small parts, so this saves draw calls. */
+function merge(parts) {
+  const pos = [];
+  const nor = [];
+  let n = 0;
+  for (const [geo, matrix] of parts) {
+    const g = geo.index ? geo.toNonIndexed() : geo.clone();
+    g.applyMatrix4(matrix);
+    pos.push(g.attributes.position.array);
+    nor.push(g.attributes.normal.array);
+    n += g.attributes.position.array.length;
+    g.dispose();
+    geo.dispose();
+  }
+  const cat = (list) => {
+    const out = new Float32Array(n);
+    let at = 0;
+    for (const a of list) {
+      out.set(a, at);
+      at += a.length;
+    }
+    return out;
+  };
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(cat(pos), 3));
+  out.setAttribute('normal', new THREE.BufferAttribute(cat(nor), 3));
+  return out;
+}
+
+// Small parts use few segments. Only the head and the body are smooth.
+const sph = (r, w = 10, h = 7) => new THREE.SphereGeometry(r, w, h);
+const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 3, 10);
+
+// Arm bones. The hand always grips the paddle: a two-bone solver finds the elbow.
+const UPPER = 0.27;
+const FORE = 0.27;
+const SHOULDER_X = 0.2;
+const SHOULDER_Y = 0.5;
+const GRIP_GAP = 0.3; // the lower hand holds the shaft this far below the top grip
+const SKINS = [0xf1c27d, 0xd9a46c];
+// A little glow keeps faces warm on the side that the sun does not reach.
+const SKIN_MATS = SKINS.map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, emissive: 0x7a4a22, emissiveIntensity: 0.4 }));
+const SHORTS = new THREE.MeshStandardMaterial({ color: 0x24324a, roughness: 0.8 });
+const SHOE = new THREE.MeshStandardMaterial({ color: 0xf4f1de, roughness: 0.6 });
+const FACE = new THREE.MeshStandardMaterial({ color: 0x1a1210, roughness: 0.7 });
+
+let SHARED = null;
+/** Geometry that every rower shares. Built on first use. */
+function sharedParts() {
+  if (SHARED) return SHARED;
+  const head = [0, 0.77, 0];
+  const hair = (bun) => {
+    const parts = [[new THREE.SphereGeometry(0.192, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.56), xf([0, 0.775, 0.008], [0.38, 0, 0])]];
+    if (bun) parts.push([sph(0.065), xf([0, 0.87, 0.12])]);
+    for (const s of [-1, 1]) parts.push([sph(0.026), xf([s * 0.065, 0.775, -0.158])]);
+    parts.push([new THREE.TorusGeometry(0.045, 0.009, 5, 12, Math.PI), xf([0, 0.718, -0.168], [0.15, 0, Math.PI])]);
+    return merge(parts);
+  };
+  SHARED = {
+    shirt: merge([
+      [new THREE.CapsuleGeometry(0.17, 0.24, 6, 16), xf([0, 0.3, 0], [0, 0, 0], [1, 1, 0.8])],
+      [sph(0.075), xf([-SHOULDER_X, SHOULDER_Y, 0])],
+      [sph(0.075), xf([SHOULDER_X, SHOULDER_Y, 0])],
+    ]),
+    skin: merge([
+      [new THREE.CylinderGeometry(0.055, 0.06, 0.1, 10), xf([0, 0.6, 0])],
+      [sph(0.18, 20, 14), xf(head)],
+      [sph(0.04), xf([-0.178, 0.76, 0.01], [0, 0, 0], [0.6, 1, 0.9])],
+      [sph(0.04), xf([0.178, 0.76, 0.01], [0, 0, 0], [0.6, 1, 0.9])],
+      [sph(0.03), xf([0, 0.745, -0.178])],
+      [cap(0.058, 0.1), xf([-0.095, -0.3, 0])],
+      [cap(0.058, 0.1), xf([0.095, -0.3, 0])],
+    ]),
+    hair: [hair(false), hair(true)],
+    shorts: merge([
+      [sph(1), xf([0, -0.01, 0], [0, 0, 0], [0.19, 0.1, 0.15])],
+      [cap(0.085, 0.06), xf([-0.095, -0.1, 0])],
+      [cap(0.085, 0.06), xf([0.095, -0.1, 0])],
+    ]),
+    shoes: merge([
+      [sph(1), xf([-0.095, -0.45, -0.03], [0, 0, 0], [0.07, 0.05, 0.11])],
+      [sph(1), xf([0.095, -0.45, -0.03], [0, 0, 0], [0.07, 0.05, 0.11])],
+    ]),
+    // The headband and the small badge on the back are in the trim color.
+    trim: merge([
+      [new THREE.TorusGeometry(0.178, 0.02, 6, 24), xf([0, 0.815, 0], [Math.PI / 2 - 0.1, 0, 0])],
+      [new THREE.CircleGeometry(0.058, 16), xf([0, 0.33, 0.1445])],
+    ]),
+    badge: new THREE.CircleGeometry(0.1, 20),
+    upperArm: cap(0.05, UPPER - 0.1),
+    foreArm: cap(0.04, FORE - 0.08),
+    hand: sph(0.052, 10, 8),
+    tail: new THREE.BoxGeometry(0.045, 0.2, 0.012),
+    shaft: new THREE.CylinderGeometry(0.026, 0.026, 1, 8),
+    blade: new THREE.CapsuleGeometry(0.1, 0.22, 4, 10),
+    grip: new THREE.CapsuleGeometry(0.024, 0.17, 4, 8),
+  };
+  return SHARED;
+}
+
+// Scratch objects for the arm solver.
+const _d = new THREE.Vector3();
+const _u = new THREE.Vector3();
+const _p = new THREE.Vector3();
+const _m = new THREE.Matrix4();
+
+/** Two bones from the shoulder S to the target T. `pole` says which way the elbow bends. Writes elbow and hand. */
+function solveArm(S, T, pole, elbow, hand) {
+  _d.copy(T).sub(S);
+  const len = _d.length();
+  if (len > 1e-5) _u.copy(_d).divideScalar(len);
+  else _u.set(0, 0, -1);
+  const d = clamp(len, 0.03, UPPER + FORE - 0.004);
+  hand.copy(S).addScaledVector(_u, d);
+  const a = (UPPER * UPPER - FORE * FORE + d * d) / (2 * d);
+  const h = Math.sqrt(Math.max(0, UPPER * UPPER - a * a));
+  _p.copy(pole).addScaledVector(_u, -pole.dot(_u)).normalize();
+  elbow.copy(S).addScaledVector(_u, a).addScaledVector(_p, h);
+}
+
+/** A mesh of a capsule that runs from point a to point b. */
+function aim(m, a, b) {
+  m.position.copy(a).add(b).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(UP, _d.copy(b).sub(a).normalize());
+}
+
+function createRower(side, uniformMat, trimMat) {
   const sx = side === 'L' ? -1 : 1;
+  const variant = side === 'L' ? 0 : 1;
+  const S = sharedParts();
+  const skinMat = SKIN_MATS[variant];
   const root = new THREE.Group();
   root.position.set(sx * SEAT_X, 0.48, SEAT_Z);
 
@@ -55,21 +195,58 @@ function createRower(side, uniformMat) {
   root.add(body);
   const torsoMat = uniformMat.clone();
   torsoMat.emissive = new THREE.Color(0x000000);
-  body.add(mesh(new THREE.BoxGeometry(0.46, 0.6, 0.28), torsoMat, 0, 0.38, 0));
-  body.add(mesh(new THREE.SphereGeometry(0.17, 14, 10), SKIN, 0, 0.84, 0));
-  body.add(mesh(new THREE.CylinderGeometry(0.178, 0.178, 0.06, 14), BAND, 0, 0.92, 0));
-  for (const lx of [-0.12, 0.12]) body.add(mesh(new THREE.BoxGeometry(0.17, 0.5, 0.2), DARK, lx, -0.25, 0));
+  body.add(new THREE.Mesh(S.shirt, torsoMat));
+  body.add(new THREE.Mesh(S.skin, skinMat));
+  body.add(new THREE.Mesh(S.hair[variant], FACE));
+  body.add(new THREE.Mesh(S.shorts, SHORTS));
+  body.add(new THREE.Mesh(S.shoes, SHOE));
+  body.add(new THREE.Mesh(S.trim, trimMat));
+  body.add(mesh(S.badge, WHITE, 0, 0.33, 0.141));
 
-  // The rig is the shoulder. It swings the paddle.
+  // The headband has two tails that flutter.
+  const tails = [-1, 1].map((s) => {
+    const t = new THREE.Group();
+    t.position.set(s * 0.025, 0.8, 0.178);
+    const strip = new THREE.Mesh(S.tail, trimMat);
+    strip.position.y = -0.1;
+    t.add(strip);
+    body.add(t);
+    return t;
+  });
+
+  // The rig pivots around the lower hand. The paddle hangs from its top grip.
   const rig = new THREE.Group();
   body.add(rig);
-  rig.add(mesh(new THREE.BoxGeometry(0.1, 0.1, 0.46), torsoMat, 0, 0, -0.2));
   const paddle = new THREE.Group();
-  paddle.position.set(0, 0, -0.36);
+  paddle.position.set(0, GRIP_GAP, 0);
   rig.add(paddle);
-  const shaft = mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 6), WOOD);
-  const blade = mesh(new THREE.BoxGeometry(0.2, 0.42, 0.04), WOOD);
-  paddle.add(shaft, blade, mesh(new THREE.BoxGeometry(0.2, 0.04, 0.04), WOOD, 0, 0.02, 0));
+  const shaft = new THREE.Mesh(S.shaft, WOOD);
+  const blade = new THREE.Mesh(S.blade, uniformMat);
+  blade.scale.z = 0.2;
+  const grip = new THREE.Mesh(S.grip, WOOD);
+  grip.rotation.z = Math.PI / 2;
+  grip.position.y = 0.02;
+  paddle.add(shaft, blade, grip);
+
+  // Left paddle: the left hand is low on the shaft and the right hand is on the top grip. The right paddle is the reverse.
+  const arms = ['L', 'R'].map((which) => {
+    const s = which === 'L' ? -1 : 1;
+    const upper = new THREE.Mesh(S.upperArm, torsoMat);
+    const fore = new THREE.Mesh(S.foreArm, skinMat);
+    const hand = new THREE.Mesh(S.hand, skinMat);
+    body.add(upper, fore, hand);
+    return {
+      shoulder: new THREE.Vector3(s * SHOULDER_X, SHOULDER_Y, 0),
+      pole: new THREE.Vector3(s * 0.6, -1, 0.35),
+      low: which === side, // this hand holds the shaft
+      upper,
+      fore,
+      hand,
+      elbow: new THREE.Vector3(),
+      tip: new THREE.Vector3(),
+      target: new THREE.Vector3(),
+    };
+  });
 
   const r = {
     side,
@@ -87,6 +264,7 @@ function createRower(side, uniformMat) {
     facing: 0,
     standing: 0,
     paddleM: 1.1,
+    clock: variant * 1.7,
 
     setPaddle(cm) {
       r.paddleM = cm / 100;
@@ -102,7 +280,9 @@ function createRower(side, uniformMat) {
     setMode(mode, facing = 0) {
       r.mode = mode;
       r.facing = facing;
-      r.rig.position.set(mode === 'row' ? sx * 0.3 : sx * 0.1, 0.62, mode === 'row' ? 0 : -0.1);
+      // The pivot is the lower hand: out at the side when rowing, in front of the chest when fighting.
+      if (mode === 'row') rig.position.set(sx * 0.34, 0.38, -0.32);
+      else rig.position.set(sx * 0.14, 0.5, -0.3);
     },
     reset() {
       r.hurt = 0;
@@ -120,6 +300,7 @@ function createRower(side, uniformMat) {
     },
     update(dt) {
       r.anim.t += dt;
+      r.clock += dt;
       r.hurt = Math.max(0, r.hurt - dt);
       const u = clamp(r.anim.t / r.anim.dur, 0, 1);
       let swing;
@@ -142,10 +323,12 @@ function createRower(side, uniformMat) {
           bodyX = u < 0.3 ? 0.15 * (u / 0.3) : u < 0.45 ? lerp(0.15, -0.3, (u - 0.3) / 0.15) : lerp(-0.3, 0, (u - 0.45) / 0.55);
         }
         r.guard += ((r.blocking ? 1 : 0) - r.guard) * Math.min(1, dt * 18);
-        swing = lerp(swing, 2.9, r.guard);
+        // Block: hold the paddle flat across the chest.
+        swing = lerp(swing, 0.1, r.guard);
+        lean = lerp(lean, 1.45, r.guard);
       }
       bodyX += r.hurt * 1.4;
-      r.rig.rotation.set(swing, 0, (r.side === 'L' ? -1 : 1) * lean);
+      rig.rotation.set(swing, 0, sx * lean);
       r.body.rotation.x = bodyX;
 
       const targetStand = fight ? 0.5 : 0;
@@ -163,6 +346,24 @@ function createRower(side, uniformMat) {
       }
       r.torsoMat.emissive.setHex(r.hurt > 0 ? 0xff2200 : 0x000000);
       r.torsoMat.emissiveIntensity = r.hurt > 0 ? Math.min(1, r.hurt * 6) : 0;
+      if (!r.root.visible) return;
+
+      // The tails of the headband flutter.
+      for (let i = 0; i < 2; i++) {
+        tails[i].rotation.set(0.5 + Math.sin(r.clock * 8 + i * 1.3) * 0.18, 0, (i ? 1 : -1) * (0.12 + Math.sin(r.clock * 6 + i) * 0.08));
+      }
+
+      // Put each hand on the paddle, then bend the arm to match.
+      rig.updateMatrix();
+      paddle.updateMatrix();
+      _m.multiplyMatrices(rig.matrix, paddle.matrix);
+      for (const a of arms) {
+        a.target.set(0, a.low ? -GRIP_GAP : 0.01, 0).applyMatrix4(_m);
+        solveArm(a.shoulder, a.target, a.pole, a.elbow, a.tip);
+        aim(a.upper, a.shoulder, a.elbow);
+        aim(a.fore, a.elbow, a.tip);
+        a.hand.position.copy(a.tip);
+      }
     },
   };
   r.setPaddle(110);
@@ -203,7 +404,7 @@ export function createBoat(style) {
   group.add(tail, tip);
 
   const uniformMat = new THREE.MeshStandardMaterial({ color: style.hull, roughness: 0.8 });
-  const rowers = { L: createRower('L', uniformMat), R: createRower('R', uniformMat) };
+  const rowers = { L: createRower('L', uniformMat, trimMat), R: createRower('R', uniformMat, trimMat) };
   group.add(rowers.L.root, rowers.R.root);
 
   const tmpA = new THREE.Vector3();

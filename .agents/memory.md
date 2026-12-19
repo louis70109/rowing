@@ -8,6 +8,8 @@
 - Tuning numbers are at the top of `js/rules.js` (`PHYS`, `FIGHT`, `RIVAL_SKILLS`). Swing sensitivity is in `StrokeDetector` in `js/input.js`. Evidence: README.md.
 - iOS needs `DeviceMotionEvent.requestPermission()` in the tap handler. Ask only on touch devices (`coarse`). Evidence: js/input.js, js/main.js.
 - Records use the localStorage key `rowing.v1`. Evidence: js/main.js.
+- A rower pivots the paddle around the lower hand. A two-bone solver (`solveArm`) puts both hands on the paddle. Left paddle: left hand low, right hand on the top grip. The right paddle is the reverse. Evidence: js/boat.js.
+- Static rower parts are merged into a few meshes (`merge`). A new part should go into that merge, not into a new mesh. Evidence: js/boat.js.
 - Water ends at x=12.6. The sand strip is x=12.6 to 14.2. The wall is x=11.5, and a boat reaches x=12.45. Put new scenery outside x=12.7. Evidence: js/scene.js, js/rules.js.
 - The HUD track sits under the gauge. Its top follows `--gauge-w` (the gauge viewBox is 200 x 136). Change the gauge size only through that variable. Evidence: css/style.css.
 - Pages serves the default branch `claude/adoring-maxwell-r70mp0` at `/ (root)`. Evidence: README.md.
