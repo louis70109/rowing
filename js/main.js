@@ -133,6 +133,8 @@ function reflectMotion(state) {
     return; // desktop: the keyboard and the stroke button work, so there is nothing to report
   } else if (state === 'denied') {
     ui.alertBox('無法使用手機感應器：沒有取得「動作與方向」權限。請在瀏覽器設定允許後重新整理頁面。現在可以點「划」按鈕划槳。');
+  } else if (!window.isSecureContext) {
+    ui.alertBox('這個網址不是 https，手機瀏覽器會封鎖感應器。請改用 https:// 開啟，或先點「划」按鈕划槳。', 'info');
   } else {
     ui.alertBox('沒有偵測到手機感應器，這台裝置可能沒有陀螺儀。請點「划」按鈕划槳。', 'info');
   }

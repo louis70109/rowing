@@ -79,7 +79,8 @@ export class Input {
     if (!DME) return (this.motion = 'unsupported');
     if (typeof DME.requestPermission === 'function') {
       try {
-        if ((await DME.requestPermission()) !== 'granted') return (this.motion = 'denied');
+        // Only an answer of "denied" stops us. Some browsers answer "prompt" and still send data.
+        if ((await DME.requestPermission()) === 'denied') return (this.motion = 'denied');
       } catch {
         return (this.motion = 'denied');
       }
