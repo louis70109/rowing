@@ -97,9 +97,10 @@ npm test
 ## 部署到 GitHub Pages
 
 1. 到 repo 的 **Settings → Pages**。
-2. **Source** 選 **Deploy from a branch**。
-3. 選要發布的分支，資料夾選 **/ (root)**，按 Save。
-4. 約一分鐘後，網址是 `https://<帳號>.github.io/<repo 名稱>/`。
+2. **Source** 選 **GitHub Actions**。
+3. 推送到預設分支時，`.github/workflows/pages.yml` 會先跑測試，再只發布 `index.html`、`css/`、`js/`、`vendor/`。也可以在 Actions 頁面手動執行。
+4. 約一分鐘後，網址是 `https://<帳號>.github.io/<repo 名稱>/`。帳號若設了自訂網域，會轉到 `<自訂網域>/<repo 名稱>/`。
+5. 在同一頁勾選 **Enforce HTTPS**。手機感應器需要 https。
 
 專案所有路徑都是相對路徑，放在子路徑下也能運作。
 

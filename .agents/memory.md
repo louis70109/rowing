@@ -13,7 +13,7 @@
 - Static rower parts are merged into a few meshes (`merge`). A new part should go into that merge, not into a new mesh. Evidence: js/boat.js.
 - Water ends at x=12.6. The sand strip is x=12.6 to 14.2. The wall is x=11.5, and a boat reaches x=12.45. Put new scenery outside x=12.7. Evidence: js/scene.js, js/rules.js.
 - The HUD track sits under the gauge. Its top follows `--gauge-w` (the gauge viewBox is 200 x 136). Change the gauge size only through that variable. Evidence: css/style.css.
-- Pages serves the default branch `claude/adoring-maxwell-r70mp0` at `/ (root)`. Evidence: README.md.
+- Pages deploys with GitHub Actions (`Settings > Pages > Source: GitHub Actions`). The workflow runs `npm test`, then publishes only `index.html`, `css/`, `js/`, and `vendor/`. Add a new top-level folder to the copy step in the workflow. Evidence: .github/workflows/pages.yml.
 ## Decisions
 - "Two people per boat" means two seats (the player and an NPC partner). It does not mean online play. Why: scope of the first version. Evidence: README.md, 2f69225.
 - A long paddle is strong and slow: `k = (cm / 110) ** 1.5`. Why: the paddle length must trade speed for power. Evidence: js/rules.js.
@@ -27,5 +27,5 @@
 - No test on a real phone or on iOS Safari (sensor permission, swing feel, speed). Evidence: README.md.
 - Speed, NPC strength, and damage are tuned by simulation, not by people. Evidence: js/rules.js.
 - No online play between two phones. Evidence: README.md.
-- No CI: no SAST, no gitleaks, no daily OSV check. Evidence: no `.github/` folder.
+- CI only deploys. It has no SAST, no gitleaks, and no daily OSV check. The actions use version tags, not commit SHAs. Evidence: .github/workflows/pages.yml.
 - No base skill for three.js, WebGL, or the DeviceMotion API. Evidence: js/scene.js, js/input.js.
