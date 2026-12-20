@@ -56,6 +56,7 @@ export function createUI(on) {
 
   function readSettings() {
     return {
+      control: radio('control') === 'buttons' ? 'buttons' : 'motion',
       distance: Number(radio('distance')) || 100,
       side: radio('side') === 'R' ? 'R' : 'L',
       cm: clamp(Number($('paddle').value) || PADDLE.base, PADDLE.min, PADDLE.max),
@@ -80,6 +81,7 @@ export function createUI(on) {
   }
 
   function applySettings(s, muted) {
+    setRadio('control', s.control);
     setRadio('distance', s.distance);
     setRadio('side', s.side);
     $('paddle').value = s.cm;
@@ -351,5 +353,15 @@ export function createUI(on) {
       $('motionNote').classList.toggle('warn', warn);
     },
     focusStart: () => $('start').focus(),
+    // Only a touch device has the choice between a swing and the button.
+    showControlGroup: (visible) => {
+      $('controlGroup').hidden = !visible;
+    },
+    setControlHint: (text) => {
+      $('controlHint').textContent = text;
+    },
+    setFightHint: (text) => {
+      $('fhHint').textContent = text;
+    },
   };
 }

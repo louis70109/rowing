@@ -98,6 +98,12 @@ export class Input {
     return (this.motion = seen ? 'active' : 'unsupported');
   }
 
+  /** Stop listening to the gyroscope, for the button mode. */
+  disableMotion() {
+    window.removeEventListener('devicemotion', this._onMotion);
+    this.motion = 'idle';
+  }
+
   _onMotion(e) {
     const r = e.rotationRate;
     if (!r || r.alpha == null || r.beta == null || r.gamma == null) return;

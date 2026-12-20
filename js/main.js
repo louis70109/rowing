@@ -11,6 +11,9 @@ import { DISTANCES, PADDLE, addRecord, cleanName, clamp, sanitizeRecords } from 
 const STORE_KEY = 'rowing.v1';
 const STEP = 1 / 60;
 
+// A touch device can have a gyroscope. A desktop browser asks for nothing and uses the keyboard.
+const coarse = (window.matchMedia?.('(any-pointer: coarse)').matches ?? false) || navigator.maxTouchPoints > 0;
+
 // ---------------------------------------------------------------- saved data
 function load() {
   let raw = null;
@@ -22,6 +25,7 @@ function load() {
   const s = raw?.settings ?? {};
   return {
     settings: {
+      control: s.control === 'buttons' || s.control === 'motion' ? s.control : coarse ? 'motion' : 'buttons',
       distance: DISTANCES.includes(s.distance) ? s.distance : 100,
       side: s.side === 'R' ? 'R' : 'L',
       cm: Number.isFinite(s.cm) ? clamp(Math.round(s.cm / 5) * 5, PADDLE.min, PADDLE.max) : PADDLE.base,
@@ -56,13 +60,12 @@ let paused = false;
 let fighting = false;
 let clock = 0;
 
-// A touch device can have a gyroscope. A desktop browser asks for nothing and uses the keyboard.
-const coarse = (window.matchMedia?.('(any-pointer: coarse)').matches ?? false) || navigator.maxTouchPoints > 0;
 
 const ui = createUI({
   settings(s) {
     settings = s;
     save();
+    showControlNote();
     if (mode === 'menu') race.showcase(settings.distance, settings.side, settings.cm);
   },
   start: onStart,
@@ -117,20 +120,47 @@ function showMenu() {
 
 async function onStart() {
   unlockAudio();
-  // Ask for the gyroscope inside this tap. iOS only shows its prompt after a tap.
-  const motion = coarse ? input.enableMotion() : Promise.resolve('unsupported');
   settings = ui.readSettings();
   save();
+  // Ask for the gyroscope inside this tap. iOS only shows its prompt after a tap.
+  let motion;
+  if (coarse && settings.control === 'motion') {
+    motion = input.enableMotion();
+  } else {
+    input.disableMotion(); // the button mode: a swing must not count as a stroke
+    motion = 'off';
+  }
   startRace();
   reflectMotion(await motion);
 }
 
+/** What to tell the player about the controls. It follows the chosen mode and the sensor result. */
+function hints() {
+  const swing = coarse && settings.control === 'motion' && input.motion !== 'denied' && input.motion !== 'unsupported';
+  if (swing) return { stroke: '前後揮動手機划槳', fight: '揮動手機攻擊 · 按住「防禦」減傷' };
+  if (coarse) return { stroke: '點「划」按鈕划槳', fight: '點「攻擊」鈕 · 按住「防禦」減傷' };
+  return { stroke: '按空白鍵划槳', fight: '空白鍵攻擊 · 按住 Shift 防禦' };
+}
+
+/** The note in the menu, for the chosen mode. */
+function showControlNote() {
+  ui.showControlGroup(coarse);
+  if (!coarse) {
+    ui.setMotionNote('電腦玩家：空白鍵或 Enter 划槳 / 攻擊，Shift 或 B 防禦，Esc 暫停。');
+    return;
+  }
+  const motion = settings.control === 'motion';
+  ui.setControlHint(motion ? '前後揮動手機划槳。需要允許「動作與方向」。' : '點畫面上的「划」按鈕划槳。');
+  ui.setMotionNote(motion ? '建議橫向握持手機。' : '建議橫向握持手機，用拇指點「划」。');
+}
+
 function reflectMotion(state) {
   ui.setPadVisible(state !== 'active');
+  ui.setFightHint(hints().fight);
   if (state === 'active') {
     ui.setMotionNote('手機感應器已啟用。前後揮動手機就能划槳。');
-  } else if (!coarse) {
-    return; // desktop: the keyboard and the stroke button work, so there is nothing to report
+  } else if (!coarse || state === 'off') {
+    return; // the keyboard or the button is the choice, so there is nothing to report
   } else if (state === 'denied') {
     ui.alertBox('無法使用手機感應器：沒有取得「動作與方向」權限。請在瀏覽器設定允許後重新整理頁面。現在可以點「划」按鈕划槳。');
   } else if (!window.isSecureContext) {
@@ -203,7 +233,7 @@ const vibrate = (pattern) => navigator.vibrate?.(pattern);
 race.on = (type, data) => {
   switch (type) {
     case 'count':
-      ui.banner({ main: String(data), sub: coarse ? '前後揮動手機划槳' : '按空白鍵划槳', kind: 'count' });
+      ui.banner({ main: String(data), sub: hints().stroke, kind: 'count' });
       sfx.tick();
       break;
     case 'go':
@@ -346,11 +376,7 @@ function frame(now) {
 }
 
 // ---------------------------------------------------------------- start
-ui.setMotionNote(
-  coarse
-    ? '建議橫向握持手機。按「開始比賽」後，請允許瀏覽器使用「動作與方向」感應器。'
-    : '電腦玩家：空白鍵或 Enter 划槳 / 攻擊，Shift 或 B 防禦，Esc 暫停。',
-);
+showControlNote();
 showMenu();
 requestAnimationFrame(frame);
 

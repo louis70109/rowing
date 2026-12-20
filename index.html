@@ -20,7 +20,7 @@
         <header class="brand">
           <p class="eyebrow">DRAGON BOAT RUSH</p>
           <h1>龍舟競速</h1>
-          <p class="lede">前後揮動手機划槳。兩側力道不平均，船就會偏；撞到別的船，就是一場水上格鬥。</p>
+          <p class="lede">用體感或按鈕划槳。兩側力道不平均，船就會偏；撞到別的船，就是一場水上格鬥。</p>
           <button id="start" class="btn primary big" type="button">開始比賽</button>
           <div class="row">
             <button id="openRecords" class="btn" type="button">成績榜</button>
@@ -30,6 +30,15 @@
         </header>
 
         <div class="settings">
+          <fieldset id="controlGroup" class="group" hidden>
+            <legend>操作方式</legend>
+            <div class="seg">
+              <input type="radio" name="control" id="ctlMotion" value="motion"><label for="ctlMotion">體感</label>
+              <input type="radio" name="control" id="ctlButtons" value="buttons"><label for="ctlButtons">按鈕</label>
+            </div>
+            <p id="controlHint" class="hint"></p>
+          </fieldset>
+
           <fieldset class="group">
             <legend>賽道</legend>
             <div class="seg">
@@ -122,7 +131,7 @@
       </div>
       <div class="fh-bottom">
         <button id="blockBtn" class="pad small" type="button">防禦</button>
-        <p class="fh-hint">揮動手機攻擊 · 按住「防禦」減傷</p>
+        <p id="fhHint" class="fh-hint">揮動手機攻擊 · 按住「防禦」減傷</p>
         <button id="attackBtn" class="pad" type="button">攻擊</button>
       </div>
     </div>
